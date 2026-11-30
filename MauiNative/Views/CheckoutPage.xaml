@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.CheckoutPage"
+             Title="Checkout"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <VerticalStackLayout Spacing="0">
+                <Label Text="Commande" FontSize="28" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                <Label Text="Presque terminé — vérifiez et payez" Style="{StaticResource FigmaMutedLabel}" />
+            </VerticalStackLayout>
+
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" Stroke="Transparent"
+                    StrokeShape="RoundRectangle 14" Padding="12,8">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="⚡ PAIEMENT EXPRESS" FontSize="10" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Button Text="DinarPay" Style="{StaticResource FigmaPrimaryButton}" Padding="16,6"
+                                FontSize="12" Clicked="OnExpressGoogle" />
+                        <Button Text="ClickTN Pay" Style="{StaticResource FigmaPrimaryButton}" Padding="16,6"
+                                FontSize="12" Clicked="OnExpressApple" />
+                        <Label Text="Paiement en 1 tap" FontSize="10" VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout Spacing="6">
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 12" Padding="10,4">
+                    <Label Text="✓ Panier" FontSize="11" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                </Border>
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 12" Padding="10,4">
+                    <Label Text="✓ Adresse" FontSize="11" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                </Border>
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 12" Padding="10,4">
+                    <Label Text="● Paiement" FontSize="11" FontAttributes="Bold" TextColor="White" />
+                </Border>
+            </HorizontalStackLayout>
+
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" Stroke="Transparent"
+                    StrokeShape="RoundRectangle 20" HeightRequest="158" Padding="18">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <Label Text="ClickTN" FontSize="18" FontAttributes="Bold" TextColor="White" />
+                    <Label Grid.Row="1" Text="•••• •••• •••• ••••" FontSize="20" TextColor="White"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="0">
+                            <Label Text="TITULAIRE" FontSize="9" TextColor="#D7DDC9" />
+                            <Label Text="CLICKTN CUSTOMER" FontSize="12" FontAttributes="Bold" TextColor="White" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="0" HorizontalOptions="End">
+                            <Label Text="EXPIRE" FontSize="9" TextColor="#D7DDC9" />
+                            <Label Text="MM/YY" FontSize="12" FontAttributes="Bold" TextColor="White" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="AJOUTER UNE CARTE" FontSize="11" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                    <HorizontalStackLayout Spacing="8">
+                        <Button x:Name="cardBtn" Text="Carte" Style="{StaticResource FigmaLimeButton}"
+                                Clicked="OnCard" />
+                        <Button x:Name="cashBtn" Text="À la livraison" Style="{StaticResource FigmaLimeButton}"
+                                Clicked="OnCash" />
+                    </HorizontalStackLayout>
+                    <VerticalStackLayout x:Name="cardFields" Spacing="4">
+                        <Entry x:Name="cardNumber" Placeholder="Numéro de carte" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                        <HorizontalStackLayout Spacing="6">
+                            <Entry x:Name="exp" Placeholder="MM/YY" WidthRequest="130"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                            <Entry x:Name="cvv" Placeholder="CVV" WidthRequest="130"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="ADRESSE DE LIVRAISON" FontSize="11" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                    <Picker x:Name="addressPicker" Title="Choisir une adresse enregistrée" AutomationId="NoTranslatePicker"
+                            SelectedIndexChanged="OnAddressPicked"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" />
+                    <Entry x:Name="address" Placeholder="Adresse de livraison"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Button Text="Gérer les adresses" Clicked="OnManageAddresses" BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="LIVRAISON" FontSize="11" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                    <Picker x:Name="shipping" SelectedIndex="0" SelectedIndexChanged="OnShipping"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}">
+                        <Picker.Items>
+                            <x:String>Standard (15,28 DT)</x:String>
+                            <x:String>Express (30,59 DT)</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <Label x:Name="shipNote" FontSize="10"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" Stroke="Transparent"
+                    StrokeShape="RoundRectangle 14" Padding="12">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="50% OFF" FontSize="16" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Label x:Name="couponHint" Text="Coupon DCYBAGA" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource FigmaCard}">
+                <Label x:Name="cardToken" FontSize="11" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+            </Border>
+
+            <Border Style="{StaticResource FigmaCard}">
+                <Label x:Name="total" FontSize="17" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+            </Border>
+
+            <Button x:Name="payBtn" Text="Payer maintenant" Style="{StaticResource FigmaPrimaryButton}" Clicked="OnPay" />
+            <ActivityIndicator x:Name="busy" IsVisible="False" IsRunning="False" Color="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaLimeDark}}" />
+            <Label x:Name="msg" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

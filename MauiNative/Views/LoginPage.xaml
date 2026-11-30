@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.LoginPage"
+             Title="Sign in"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+            <Label Text="ClickTN" FontSize="34" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+            <Label Text="Welcome back" Style="{StaticResource FigmaMutedLabel}" />
+
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="EMAIL" FontSize="11" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                    <Entry x:Name="email" Text="client@clicktn.tn" Keyboard="Email" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Label Text="MOT DE PASSE" FontSize="11" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                    <Entry x:Name="password" Text="1234" IsPassword="True" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Sign in" Style="{StaticResource FigmaPrimaryButton}" Clicked="OnLogin" />
+            <Button Text="Auth via Google" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}"
+                    TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" FontAttributes="Bold" CornerRadius="14"
+                    Padding="16,12" Clicked="OnGoogle" />
+            <Button Text="Create account" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                    CornerRadius="14" Clicked="OnRegister" />
+            <Button Text="Forgot password?" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}"
+                    Clicked="OnReset" />
+            <Label x:Name="msg" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:ShopMobileMaui.Services"
+             x:Class="ShopMobileMaui.Views.FavoritesPage"
+             Title="Mes favoris"
+             BackgroundColor="#fafafa">
+    <CollectionView x:Name="cv" SelectionMode="Single" SelectionChanged="OnSelected" Margin="12">
+        <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="10" />
+        </CollectionView.ItemsLayout>
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="services:ShopProduct">
+                <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="#e5e7eb" StrokeShape="RoundRectangle 12" Padding="8">
+                    <VerticalStackLayout Spacing="4">
+                        <Image Source="{Binding Image}" HeightRequest="100" WidthRequest="100" Aspect="AspectFit" />
+                        <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="12" FontAttributes="Bold" />
+                        <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="13" FontAttributes="Bold" TextColor="#2563eb" />
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

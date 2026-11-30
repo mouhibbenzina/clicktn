@@ -1,0 +1,41 @@
+# Build outputs
+**/bin/
+**/obj/
+**/AppPackages/
+**/BundleArtifacts/
+**/Generated Files/
+
+# IDE / user files
+**/.vs/
+**/.idea/
+**/*.user
+**/*.suo
+**/*.userprefs
+**/.vscode/
+
+# Local Firebase configuration (contains project-specific client settings)
+MauiNative/Platforms/Android/google-services.json
+
+# Local secrets and signing files
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.env
+**/secrets.json
+**/serviceAccount*.json
+
+# Build artifacts / packages
+*.apk
+*.aab
+*.ipa
+*.msix
+*.appx
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local-only notes and generated data
+INSTALL_ClickTN.md

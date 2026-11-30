@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.PhoneVerificationPage"
+             Title="Vérification du téléphone"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Vérification par SMS" FontSize="26" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+            <Label Text="Nous envoyons un code par SMS pour confirmer votre numéro."
+                   FontSize="13" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="NUMÉRO DE TÉLÉPHONE" FontSize="11" FontAttributes="Bold"
+                           Style="{StaticResource FigmaMutedLabel}" />
+                    <Entry x:Name="phone" Keyboard="Telephone" Placeholder="+216 98 12 34 56"
+                           Style="{StaticResource FigmaEntry}" />
+                    <Button x:Name="sendBtn" Text="Envoyer le code" Style="{StaticResource FigmaPrimaryButton}"
+                            Clicked="OnSend" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="CODE SMS" FontSize="11" FontAttributes="Bold"
+                           Style="{StaticResource FigmaMutedLabel}" />
+                    <Entry x:Name="code" Keyboard="Numeric" Placeholder="123456"
+                           Style="{StaticResource FigmaEntry}" IsEnabled="False" />
+                    <Button x:Name="verifyBtn" Text="Vérifier" Style="{StaticResource FigmaLimeButton}"
+                            Clicked="OnVerify" IsEnabled="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <ActivityIndicator x:Name="busy" IsVisible="False" IsRunning="False"
+                               Color="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaLimeDark}}" />
+            <Label x:Name="status" FontSize="12"
+                   TextColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" />
+            <Button Text="Retour" BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}"
+                    Clicked="OnBack" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

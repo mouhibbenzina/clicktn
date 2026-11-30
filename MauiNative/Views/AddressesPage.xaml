@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.AddressesPage"
+             Title="Mes adresses"
+             BackgroundColor="#fafafa">
+    <VerticalStackLayout Padding="14" Spacing="8">
+        <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="#e5e7eb" StrokeShape="RoundRectangle 12" Padding="12">
+            <VerticalStackLayout Spacing="4">
+                <Entry x:Name="label" Placeholder="Libellé (Domicile)" />
+                <Entry x:Name="rue" Placeholder="Rue" />
+                <Entry x:Name="ville" Placeholder="Ville / Gouvernorat" />
+                <Entry x:Name="cp" Placeholder="Code postal (ex. 1000)" Keyboard="Numeric" />
+                <Button Text="Ajouter" Clicked="OnAdd" />
+            </VerticalStackLayout>
+        </Border>
+        <Label x:Name="empty" FontSize="12" TextColor="#6b7280" IsVisible="False" />
+        <VerticalStackLayout x:Name="list" Spacing="6" />
+    </VerticalStackLayout>
+</ContentPage>

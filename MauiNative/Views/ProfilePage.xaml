@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.ProfilePage"
+             Title="Profile"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                    <Label Text="Profile" FontSize="28" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Label Text="Votre compte" Style="{StaticResource FigmaMutedLabel}" />
+                </VerticalStackLayout>
+                <Button x:Name="themeBtn" Grid.Column="1" Text="☾" FontSize="20" WidthRequest="48"
+                        HeightRequest="44" CornerRadius="14" Padding="0"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                        Clicked="OnTheme" VerticalOptions="Center" />
+                <Picker x:Name="lang" Grid.Column="2" WidthRequest="104" VerticalOptions="Center"
+                        AutomationId="NoTranslatePicker"
+                        TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}"
+                        SelectedIndexChanged="OnLang" />
+            </Grid>
+
+            <Border x:Name="profileCard" Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}"
+                            Stroke="Transparent" StrokeShape="RoundRectangle 24" WidthRequest="56" HeightRequest="56" Padding="0">
+                        <Label x:Name="avatar" FontSize="26" FontAttributes="Bold" HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    </Border>
+                    <Label x:Name="name" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Label x:Name="email" FontSize="12" Style="{StaticResource FigmaMutedLabel}"
+                           HorizontalOptions="Center" />
+                    <Label x:Name="phone" FontSize="12" Style="{StaticResource FigmaMutedLabel}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="loginBtn" Text="Se connecter" Style="{StaticResource FigmaPrimaryButton}"
+                    Clicked="OnLogin" IsVisible="False" />
+
+            <Border x:Name="actionsCard" Style="{StaticResource FigmaCard}" Padding="8">
+                <VerticalStackLayout Spacing="6">
+                    <Button Text="✎ Modifier le profil" Clicked="OnEdit" BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Button x:Name="verifyPhoneBtn" Text="📱 Vérifier le téléphone" Clicked="OnVerifyPhone" BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Button Text="📍 Mes adresses" Clicked="OnAddresses" BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Button Text="❤️ Mes favoris" Clicked="OnFavorites" BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Button x:Name="adminBtn" Text="⚙️ Administration" Clicked="OnAdmin" BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                            IsVisible="False" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label x:Name="settingsMsg" FontSize="11" Style="{StaticResource FigmaMutedLabel}" />
+
+            <Button x:Name="logoutBtn" Text="🚪 Déconnexion" Clicked="OnLogout" BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

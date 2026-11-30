@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.OrdersPage"
+             Title="Mes commandes"
+             BackgroundColor="#fafafa">
+    <VerticalStackLayout Padding="12" Spacing="8">
+        <Border x:Name="notifBox" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="#2563eb" StrokeShape="RoundRectangle 12" Padding="10" IsVisible="False">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="NOTIFICATIONS" FontSize="11" FontAttributes="Bold" TextColor="#6b7280" />
+                <Label x:Name="notifs" FontSize="12" />
+                <Button Text="Marquer comme lu" Clicked="OnReadNotifs" />
+            </VerticalStackLayout>
+        </Border>
+        <VerticalStackLayout x:Name="emptyBox" IsVisible="False" Spacing="10" Padding="24,32">
+            <Label x:Name="emptyText" FontSize="14" HorizontalTextAlignment="Center" TextColor="#6b7280" />
+            <Button x:Name="loginBtn" Text="Se connecter" Clicked="OnLogin" HorizontalOptions="Center" IsVisible="False" />
+        </VerticalStackLayout>
+        <CollectionView x:Name="cv" SelectionMode="Single" SelectionChanged="OnSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="#e5e7eb" StrokeShape="RoundRectangle 12" Padding="12" Margin="0,0,0,8">
+                        <VerticalStackLayout Spacing="2">
+                            <HorizontalStackLayout>
+                                <Label Text="Commande #" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="{Binding Id}" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="   " />
+                                <Label Text="{Binding Status, Converter={StaticResource LocConverter}}" FontSize="12" TextColor="#2563eb" />
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Date}" FontSize="12" TextColor="#6b7280" />
+                            <Label Text="{Binding Total, StringFormat='{0:0.00} DT'}" FontSize="13" FontAttributes="Bold" TextColor="#2563eb" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

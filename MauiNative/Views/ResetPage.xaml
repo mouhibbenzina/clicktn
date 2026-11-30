@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.ResetPage"
+             Title="Réinitialisation"
+             BackgroundColor="#fafafa">
+    <VerticalStackLayout Padding="16" Spacing="8">
+        <Label Text="Un lien de réinitialisation sera envoyé par email." FontSize="12" TextColor="#6b7280" />
+        <Label Text="EMAIL" FontSize="11" FontAttributes="Bold" TextColor="#6b7280" />
+        <Entry x:Name="email" Keyboard="Email" Placeholder="email" />
+        <Button Text="Envoyer le lien" Clicked="OnSend" />
+        <VerticalStackLayout x:Name="box" Spacing="4" IsVisible="False">
+            <Label Text="NOUVEAU MOT DE PASSE" FontSize="11" FontAttributes="Bold" TextColor="#6b7280" />
+            <Entry x:Name="password" IsPassword="True" />
+            <Button Text="Modifier le mot de passe" Clicked="OnConfirm" BackgroundColor="#2563eb" TextColor="White" />
+        </VerticalStackLayout>
+        <Label x:Name="msg" FontSize="12" TextColor="#dc2626" />
+    </VerticalStackLayout>
+</ContentPage>

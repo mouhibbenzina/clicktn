@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:ShopMobileMaui.Views"
+       x:Class="ShopMobileMaui.AppShell"
+       Title="ShopMobile"
+       Shell.ForegroundColor="{AppThemeBinding Light=White, Dark={StaticResource FigmaInkDark}}"
+       Shell.BackgroundColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaSurfaceDark}}"
+       Shell.TitleColor="{AppThemeBinding Light=White, Dark={StaticResource FigmaInkDark}}"
+       Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}"
+       Shell.TabBarForegroundColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+       Shell.TabBarUnselectedColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}">
+
+    <TabBar>
+        <ShellContent Title="Accueil" Icon="tab_home.png" ContentTemplate="{DataTemplate views:HomePage}" Route="home" />
+        <ShellContent Title="Panier" Icon="tab_cart.png" ContentTemplate="{DataTemplate views:CartPage}" Route="cart" />
+        <ShellContent Title="Commandes" Icon="tab_orders.png" ContentTemplate="{DataTemplate views:OrdersPage}" Route="orders" />
+        <ShellContent Title="Profil" Icon="tab_profile.png" ContentTemplate="{DataTemplate views:ProfilePage}" Route="profile" />
+        <ShellContent x:Name="adminTab" Title="Admin" Icon="tab_admin.png" ContentTemplate="{DataTemplate views:AdminPage}" Route="admin" IsVisible="False" />
+    </TabBar>
+
+</Shell>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.AdminPage"
+             Title="Administration"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="8">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+            <Label Text="Administration" FontSize="24" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1" Text="↺ Stats" Style="{StaticResource FigmaLimeButton}"
+                    FontSize="12" Padding="12,6" VerticalOptions="Center" Clicked="OnReset" />
+            <Button Grid.Column="2" Text="← Boutique" Style="{StaticResource FigmaLimeButton}"
+                    FontSize="12" Padding="12,6" VerticalOptions="Center" Clicked="OnShop" />
+        </Grid>
+        <Picker x:Name="sections" Grid.Row="1" AutomationId="NoTranslatePicker" SelectedIndexChanged="OnSection"
+                TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout x:Name="content" Spacing="8" />
+        </ScrollView>
+    </Grid>
+</ContentPage>

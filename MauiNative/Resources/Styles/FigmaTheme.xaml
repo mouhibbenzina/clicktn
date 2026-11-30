@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Light palette sampled from the public Figma template preview -->
+    <Color x:Key="FigmaBackgroundLight">#F6F8F3</Color>
+    <Color x:Key="FigmaSurfaceLight">#FFFFFF</Color>
+    <Color x:Key="FigmaInkLight">#111111</Color>
+    <Color x:Key="FigmaDarkLight">#242421</Color>
+    <Color x:Key="FigmaMutedLight">#757C6F</Color>
+    <Color x:Key="FigmaBorderLight">#D7DDC9</Color>
+    <Color x:Key="FigmaLimeLight">#E3F3BA</Color>
+    <Color x:Key="FigmaAccentLight">#79963C</Color>
+    <Color x:Key="FigmaDangerLight">#B42318</Color>
+    <Color x:Key="FigmaSuccessLight">#1F6B3A</Color>
+
+    <!-- Dark palette -->
+    <Color x:Key="FigmaBackgroundDark">#151713</Color>
+    <Color x:Key="FigmaSurfaceDark">#22241F</Color>
+    <Color x:Key="FigmaInkDark">#F6F8F3</Color>
+    <Color x:Key="FigmaDarkDark">#D7DDC9</Color>
+    <Color x:Key="FigmaMutedDark">#A8B09B</Color>
+    <Color x:Key="FigmaBorderDark">#3A4034</Color>
+    <Color x:Key="FigmaLimeDark">#4A5B2A</Color>
+    <Color x:Key="FigmaAccentDark">#B9D98A</Color>
+    <Color x:Key="FigmaDangerDark">#FF8A80</Color>
+    <Color x:Key="FigmaSuccessDark">#8FE0A8</Color>
+
+    <Style x:Key="FigmaCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+
+    <Style x:Key="FigmaPrimaryButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaLimeDark}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light=White, Dark={StaticResource FigmaInkDark}}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="16,12" />
+    </Style>
+
+    <Style x:Key="FigmaLimeButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="16,12" />
+    </Style>
+
+    <Style x:Key="FigmaSection" TargetType="Label">
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+    </Style>
+
+    <Style x:Key="FigmaSectionCaption" TargetType="Label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+    </Style>
+
+    <Style x:Key="FigmaSeeAll" TargetType="Label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+    </Style>
+
+    <Style x:Key="FigmaMutedLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+    </Style>
+
+    <Style x:Key="FigmaEntry" TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+        <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+    </Style>
+
+</ResourceDictionary>

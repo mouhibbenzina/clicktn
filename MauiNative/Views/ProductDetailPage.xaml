@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.ProductDetailPage"
+             Title="Product"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="12" Padding="0,0,0,20">
+
+                <Grid HeightRequest="326" Margin="16,12,16,0">
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 24" Padding="0">
+                        <CarouselView x:Name="gallery" HeightRequest="326" Loop="False">
+                            <CarouselView.ItemTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding .}" Aspect="AspectFit" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" />
+                                </DataTemplate>
+                            </CarouselView.ItemTemplate>
+                        </CarouselView>
+                    </Border>
+                    <Button x:Name="backBtn" Text="‹" FontSize="30" WidthRequest="46" HeightRequest="46"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" CornerRadius="23"
+                            Padding="0" HorizontalOptions="Start" VerticalOptions="Start"
+                            Margin="12,12,0,0" Clicked="OnBack" />
+                    <Button x:Name="favIcon" Text="♡" FontSize="24" WidthRequest="46" HeightRequest="46"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" CornerRadius="23"
+                            Padding="0" HorizontalOptions="End" VerticalOptions="Start"
+                            Margin="0,12,12,0" Clicked="OnFavIcon" />
+                    <IndicatorView x:Name="indicator" IndicatorColor="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                                   SelectedIndicatorColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                                   HorizontalOptions="Center" VerticalOptions="End" Margin="0,0,0,12" />
+                </Grid>
+
+                <Label Text="📷 Photo réelle du produit (source web)"
+                       FontSize="9" HorizontalTextAlignment="Center" Margin="16,-8,16,0"
+                       TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+
+                <Border Margin="16,-4,16,0" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 12" Padding="10,8">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label x:Name="viewers" FontSize="11" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                        <Label x:Name="sold" FontSize="11"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource FigmaCard}" Margin="16,0">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="name" FontSize="22" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                        <Label x:Name="price" FontSize="26" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                        <Label x:Name="rating" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                        <Label x:Name="desc" FontSize="13" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                        <Label x:Name="stock" FontSize="12" />
+                        <Label x:Name="urgency" FontSize="12" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" />
+                        <Label x:Name="delivery" FontSize="11"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource FigmaCard}" Margin="16,0">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="SIZE" FontSize="11" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                        <Picker x:Name="sizePicker" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" />
+                        <Label Text="COLOR" FontSize="11" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                        <Picker x:Name="colorPicker" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" />
+                        <HorizontalStackLayout Spacing="8" Margin="0,6,0,0">
+                            <Label Text="Quantity" VerticalOptions="Center" FontSize="13"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                            <Button Text="-" WidthRequest="46" Style="{StaticResource FigmaLimeButton}"
+                                    Clicked="OnMinus" />
+                            <Label x:Name="qty" Text="1" FontSize="16" FontAttributes="Bold"
+                                   WidthRequest="32" HorizontalTextAlignment="Center" VerticalOptions="Center"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                            <Button Text="+" WidthRequest="46" Style="{StaticResource FigmaLimeButton}"
+                                    Clicked="OnPlus" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="6" Margin="16,0">
+                    <Label Text="Souvent acheté ensemble" Style="{StaticResource FigmaSection}" />
+                    <HorizontalStackLayout x:Name="bundle" Spacing="8" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource FigmaCard}" Margin="16,0">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="REVIEWS" FontSize="11" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                        <Label x:Name="reviewSummary" FontSize="11"
+                               TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+                        <Label x:Name="reviews" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                        <Picker x:Name="ratingPicker" ItemsSource="{Binding Ratings}" SelectedIndex="4"
+                                TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" />
+                        <Entry x:Name="comment" Placeholder="Your review" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                        <Button Text="Publish review" Style="{StaticResource FigmaLimeButton}" Clicked="OnReview" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="You may also like" Style="{StaticResource FigmaSection}" Margin="16,4,16,0" />
+                <CollectionView x:Name="recommend" Margin="16,0,0,0" SelectionMode="Single"
+                                SelectionChanged="OnRecommended" HeightRequest="180">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                                    StrokeShape="RoundRectangle 14" Padding="8" WidthRequest="140">
+                                <VerticalStackLayout Spacing="4">
+                                    <Image Source="{Binding Image}" HeightRequest="82" Aspect="AspectFit" />
+                                    <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="11" LineBreakMode="TailTruncation"
+                                           TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                                    <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="12"
+                                           FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="msg" Margin="16,0" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" />
+                <Button x:Name="favBtn" Text="Ajouter aux favoris" Margin="16,0" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}"
+                        TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" BorderColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                        CornerRadius="14" Clicked="OnFav" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                StrokeShape="RoundRectangle 16" Padding="14,10" Margin="16,0,16,12">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                    <Label Text="Price" FontSize="10" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                    <Label x:Name="barPrice" Text="0,00 DT" FontSize="18" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" x:Name="addBtn" Text="Add to cart" Style="{StaticResource FigmaPrimaryButton}"
+                        HorizontalOptions="FillAndExpand" Clicked="OnAdd" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

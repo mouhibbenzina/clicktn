@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.ProfileEditPage"
+             Title="Modifier le profil"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Modifier le profil" FontSize="28" FontAttributes="Bold"
+                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="NOM" FontSize="11" FontAttributes="Bold" Style="{StaticResource FigmaMutedLabel}" />
+                    <Entry x:Name="name" Style="{StaticResource FigmaEntry}" />
+                    <Label Text="EMAIL" FontSize="11" FontAttributes="Bold" Style="{StaticResource FigmaMutedLabel}" />
+                    <Entry x:Name="email" Keyboard="Email" Style="{StaticResource FigmaEntry}" />
+                    <Label Text="TÉLÉPHONE" FontSize="11" FontAttributes="Bold" Style="{StaticResource FigmaMutedLabel}" />
+                    <Entry x:Name="phone" Keyboard="Telephone" Placeholder="+216 98 12 34 56"
+                           Style="{StaticResource FigmaEntry}" />
+                    <Label Text="NOUVEAU MOT DE PASSE (optionnel)" FontSize="11" FontAttributes="Bold"
+                           Style="{StaticResource FigmaMutedLabel}" />
+                    <Entry x:Name="password" IsPassword="True" Style="{StaticResource FigmaEntry}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Enregistrer" Style="{StaticResource FigmaPrimaryButton}" Clicked="OnSave" />
+            <Label x:Name="msg" FontSize="12"
+                   TextColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

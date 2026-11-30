@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShopMobileMaui.Views.OrderDetailPage"
+             Title="Commande"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="head" FontSize="16" FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                    <Label x:Name="eta" FontSize="11"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+                    <Label x:Name="timeline" FontSize="13"
+                           TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource FigmaCard}">
+                <VerticalStackLayout x:Name="items" Spacing="4" />
+            </Border>
+            <Button x:Name="reorderBtn" Text="↻ Recommander" Style="{StaticResource FigmaPrimaryButton}" Clicked="OnReorder" />
+            <Button x:Name="reviewBtn" Text="⭐ Noter mes achats" Style="{StaticResource FigmaLimeButton}" Clicked="OnReview" />
+            <Button x:Name="cancelBtn" Text="Annuler la commande" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaDangerLight}, Dark={StaticResource FigmaDangerDark}}" TextColor="White" Clicked="OnCancel" IsVisible="False" />
+            <Button x:Name="returnBtn" Text="Demander un retour" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" Clicked="OnReturn" IsVisible="False" />
+            <Button x:Name="invoiceBtn" Text="Voir la facture" BackgroundColor="Transparent" TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" Clicked="OnInvoice" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

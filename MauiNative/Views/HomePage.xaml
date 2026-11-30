@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:ShopMobileMaui.Services"
+             x:Class="ShopMobileMaui.Views.HomePage"
+             Title="Shop"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding Light={StaticResource FigmaBackgroundLight}, Dark={StaticResource FigmaBackgroundDark}}">
+
+    <RefreshView x:Name="refresh" Refreshing="OnRefresh">
+        <ScrollView x:Name="homeScroll" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Spacing="0" Padding="0,0,0,28">
+
+                <Grid ColumnDefinitions="*,Auto" Padding="20,14,20,4">
+                    <VerticalStackLayout Spacing="0">
+                        <HorizontalStackLayout Spacing="0">
+                            <Label Text="Click" FontSize="34" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                            <Label Text="TN" FontSize="34" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+                        </HorizontalStackLayout>
+                        <Label Text="Découvrez nos produits" Style="{StaticResource FigmaMutedLabel}" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 16" WidthRequest="44" HeightRequest="44" Padding="0">
+                        <Label Text="🔔" FontSize="18" HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnNotifications" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Border>
+                </Grid>
+
+                <Border Margin="16,8,16,12" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                        StrokeShape="RoundRectangle 14" Padding="12,8">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                        <Label Text="📍" FontSize="18" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                            <Label Text="Adresse de livraison" FontSize="10" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                            <Label x:Name="homeAddress" Text="Ajoutez une adresse de livraison" FontSize="13" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2" Text="⌄" FontSize="20" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}"
+                               VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAddress" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Margin="16,0,16,14" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                        StrokeShape="RoundRectangle 16" Padding="14,2">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                        <Label Text="⌕" FontSize="24" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" VerticalOptions="Center" />
+                        <Entry Grid.Column="1" x:Name="search" Placeholder="Search product or category..."
+                               Style="{StaticResource FigmaEntry}" TextChanged="OnSearch" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <Border x:Name="cartNudge" IsVisible="False" Margin="16,6,16,2"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaLimeDark}}"
+                        Stroke="Transparent" StrokeShape="RoundRectangle 14" Padding="12,10">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="🛒 VOTRE PANIER" FontSize="10" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaInkDark}}" />
+                            <Label x:Name="cartNudgeText" FontSize="12"
+                                   TextColor="{AppThemeBinding Light=White, Dark={StaticResource FigmaInkDark}}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Finaliser" Style="{StaticResource FigmaLimeButton}"
+                                Padding="12,6" FontSize="11" Clicked="OnCartNudge" VerticalOptions="Center" />
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCartNudge" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <Border Margin="16,0,16,4" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 20" Padding="16,14">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Flash Sales Every Day" FontSize="18" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="Time Left:" FontSize="11" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}"
+                                           VerticalOptions="Center" />
+                                    <Label x:Name="countdown" Text="23h :10m : 27s" FontSize="12"
+                                           FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="See All" Style="{StaticResource FigmaSeeAll}"
+                                   VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSeeAllDeals" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
+                        <CollectionView x:Name="deals" HeightRequest="150" SelectionMode="Single"
+                                        SelectionChanged="OnDeal">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="services:ShopProduct">
+                                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="Transparent"
+                                            StrokeShape="RoundRectangle 14" Padding="8" WidthRequest="128">
+                                        <VerticalStackLayout Spacing="2">
+                                            <Image Source="{Binding Image}" HeightRequest="76" Aspect="AspectFit" />
+                                            <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="10" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="12"
+                                                   FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never"
+                            Margin="16,14,0,2">
+                    <HorizontalStackLayout x:Name="chips" Spacing="8" />
+                </ScrollView>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="16,8,16,2">
+                    <Label Text="Products" Style="{StaticResource FigmaSection}" VerticalOptions="Center" />
+                    <Picker x:Name="sort" Grid.Column="1" SelectedIndexChanged="OnSort" WidthRequest="170"
+                            TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}"
+                            VerticalOptions="Center">
+                        <Picker.Items>
+                            <x:String>Recommandés</x:String>
+                            <x:String>Prix croissant</x:String>
+                            <x:String>Prix décroissant</x:String>
+                            <x:String>Mieux notés</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+
+                <CollectionView x:Name="cv" HeightRequest="760" Margin="16,8,16,4" SelectionMode="Single"
+                                SelectionChanged="OnProductSelected" RemainingItemsThreshold="3"
+                                RemainingItemsThresholdReached="OnMore">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="12"
+                                         VerticalItemSpacing="12" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="services:ShopProduct">
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                                    StrokeShape="RoundRectangle 18" Padding="10">
+                                <VerticalStackLayout Spacing="4">
+                                    <Image Source="{Binding Image}" HeightRequest="120" Aspect="AspectFit" />
+                                    <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="12" FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Rating, StringFormat='★ {0:0.0}'}" FontSize="11"
+                                           TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                                    <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="14"
+                                           FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="16,16,16,6">
+                    <Label Text="Electronic Deals" Style="{StaticResource FigmaSection}" />
+                    <Label Grid.Column="1" Text="See All" Style="{StaticResource FigmaSeeAll}"
+                           VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnSeeAllElectronics" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+                <CollectionView x:Name="electronic" HeightRequest="186" Margin="16,0,0,4"
+                                SelectionMode="Single" SelectionChanged="OnElectronic">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="services:ShopProduct">
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                                    StrokeShape="RoundRectangle 16" Padding="8" WidthRequest="168">
+                                <VerticalStackLayout Spacing="2">
+                                    <Image Source="{Binding Image}" HeightRequest="92" Aspect="AspectFit" />
+                                    <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="11" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}"
+                                           LineBreakMode="TailTruncation" />
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="13"
+                                               FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                        <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="10"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}"
+                                               TextDecorations="Strikethrough" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label Text="Top Brands" Style="{StaticResource FigmaSection}" Margin="16,16,16,8" />
+                <HorizontalStackLayout Spacing="10" Margin="16,0,16,4">
+                    <Border x:Name="brandApple" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 14" WidthRequest="84" HeightRequest="62" Padding="4">
+                        <Label Text="Apple" FontSize="12" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBrand" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="brandSamsung" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 14" WidthRequest="84" HeightRequest="62" Padding="4">
+                        <Label Text="Samsung" FontSize="12" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBrand" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="brandSony" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 14" WidthRequest="84" HeightRequest="62" Padding="4">
+                        <Label Text="Sony" FontSize="12" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBrand" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="brandLG" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 14" WidthRequest="84" HeightRequest="62" Padding="4">
+                        <Label Text="LG" FontSize="12" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBrand" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </HorizontalStackLayout>
+
+                <Label Text="Categories" Style="{StaticResource FigmaSection}" Margin="16,16,16,8" />
+                <Grid ColumnDefinitions="*,*" RowDefinitions="124,124" ColumnSpacing="10" RowSpacing="10"
+                      Margin="16,0,16,4">
+                    <Border x:Name="catMen" Grid.Row="0" Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 16" Padding="0">
+                        <Grid RowDefinitions="74,Auto">
+                            <Image Source="tshirt.png" Aspect="AspectFill" HeightRequest="74" />
+                            <VerticalStackLayout Grid.Row="1" Spacing="0" Padding="8,4">
+                                <Label Text="Men's Fashion" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                <Label Text="10k Products" FontSize="10" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategory" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="catKids" Grid.Row="0" Grid.Column="1" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 16" Padding="0">
+                        <Grid RowDefinitions="74,Auto">
+                            <Image Source="kids.png" Aspect="AspectFill" HeightRequest="74" />
+                            <VerticalStackLayout Grid.Row="1" Spacing="0" Padding="8,4">
+                                <Label Text="Kids" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                <Label Text="20k Products" FontSize="10" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategory" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="catWomen" Grid.Row="1" Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 16" Padding="0">
+                        <Grid RowDefinitions="74,Auto">
+                            <Image Source="shoes.png" Aspect="AspectFill" HeightRequest="74" />
+                            <VerticalStackLayout Grid.Row="1" Spacing="0" Padding="8,4">
+                                <Label Text="Woman's Fashion" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                <Label Text="15k Products" FontSize="10" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategory" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                    <Border x:Name="catPets" Grid.Row="1" Grid.Column="1" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                            StrokeShape="RoundRectangle 16" Padding="0">
+                        <Grid RowDefinitions="74,Auto">
+                            <Image Source="pets.png" Aspect="AspectFill" HeightRequest="74" />
+                            <VerticalStackLayout Grid.Row="1" Spacing="0" Padding="8,4">
+                                <Label Text="Pets" FontSize="12" FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                <Label Text="5k Product" FontSize="10" TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCategory" />
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <Border Margin="16,16,16,2" BackgroundColor="{AppThemeBinding Light={StaticResource FigmaLimeLight}, Dark={StaticResource FigmaLimeDark}}" Stroke="Transparent"
+                        StrokeShape="RoundRectangle 18" Padding="14,12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Coupon" FontSize="13" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                            <Label Text="50% OFF" FontSize="24" FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                            <Label Text="Use code DCYBAGA" FontSize="11" TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" x:Name="couponBtn" Text="APPLY"
+                                Style="{StaticResource FigmaPrimaryButton}" Clicked="OnCoupon"
+                                WidthRequest="92" VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+                <Label x:Name="couponMsg" Margin="18,4,16,0" FontSize="11"
+                       TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+
+                <VerticalStackLayout Spacing="6" Margin="16,18,0,0">
+                    <Label Text="Best Sellers 🔥" Style="{StaticResource FigmaSection}" />
+                    <Label Text="Les plus achetés cette semaine" Style="{StaticResource FigmaMutedLabel}" />
+                    <CollectionView x:Name="bestSellers" HeightRequest="150" SelectionMode="Single"
+                                    SelectionChanged="OnBestSeller">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="services:ShopProduct">
+                                <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                                        StrokeShape="RoundRectangle 14" Padding="8" WidthRequest="136">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Image Source="{Binding Image}" HeightRequest="72" Aspect="AspectFit" />
+                                        <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="10" FontAttributes="Bold"
+                                               LineBreakMode="TailTruncation"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                        <Label Text="{Binding Rating, StringFormat='★ {0:0.0}'}" FontSize="10"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaMutedLight}, Dark={StaticResource FigmaMutedDark}}" />
+                                        <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="13"
+                                               FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="recommendedBlock" Spacing="6" Margin="16,16,0,0" IsVisible="False">
+                    <Label Text="Recommandé pour vous ✨" Style="{StaticResource FigmaSection}" />
+                    <Label Text="Sélection basée sur vos dernières vues" Style="{StaticResource FigmaMutedLabel}" />
+                    <CollectionView x:Name="recommended" HeightRequest="150" SelectionMode="Single"
+                                    SelectionChanged="OnRecommendedHome">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="services:ShopProduct">
+                                <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                                        StrokeShape="RoundRectangle 14" Padding="8" WidthRequest="136">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Image Source="{Binding Image}" HeightRequest="72" Aspect="AspectFit" />
+                                        <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="10" FontAttributes="Bold"
+                                               LineBreakMode="TailTruncation"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                        <Label Text="{Binding ReviewCount, StringFormat='{0} avis vérifiés'}" FontSize="9"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaAccentLight}, Dark={StaticResource FigmaAccentDark}}" />
+                                        <Label Text="{Binding Price, StringFormat='{0:0.00} DT'}" FontSize="13"
+                                               FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaInkLight}, Dark={StaticResource FigmaInkDark}}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="recentBlock" Spacing="6" Margin="16,16,0,0" IsVisible="False">
+                    <Label Text="Recently Viewed" Style="{StaticResource FigmaSection}" />
+                    <CollectionView x:Name="recent" HeightRequest="126" SelectionMode="Single"
+                                    SelectionChanged="OnRecent">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="{AppThemeBinding Light={StaticResource FigmaSurfaceLight}, Dark={StaticResource FigmaSurfaceDark}}" Stroke="{AppThemeBinding Light={StaticResource FigmaBorderLight}, Dark={StaticResource FigmaBorderDark}}"
+                                        StrokeShape="RoundRectangle 14" Padding="8" WidthRequest="124">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Image Source="{Binding Image}" HeightRequest="68" Aspect="AspectFit" />
+                                        <Label Text="{Binding Name, Converter={StaticResource LocConverter}}" FontSize="10" LineBreakMode="TailTruncation"
+                                               TextColor="{AppThemeBinding Light={StaticResource FigmaDarkLight}, Dark={StaticResource FigmaDarkDark}}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>
